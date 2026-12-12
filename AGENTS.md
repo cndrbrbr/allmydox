@@ -316,7 +316,7 @@ Bestehende Projektstrukturen haben Vorrang. Andernfalls gilt folgende Struktur:
 ```text
 repository/
 ├── AGENTS.md
-├── docs/
+├── doxs/
 │   ├── architecture/
 │   │   ├── arc42/
 │   │   │   ├── 01-introduction.md
