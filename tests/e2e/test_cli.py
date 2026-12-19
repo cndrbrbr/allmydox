@@ -14,8 +14,11 @@ pytestmark = pytest.mark.nlp
 
 
 def run(db_path, *args):
+    # main.py prints "—"; with a pipe Windows would encode it in the ANSI code
+    # page, so ask the child for UTF-8 output
+    env = {**os.environ, "PYTHONIOENCODING": "utf-8"}
     r = subprocess.run([sys.executable, str(ROOT / "main.py"), "--db", str(db_path), *args],
-                       capture_output=True, text=True, encoding="utf-8", timeout=600)
+                       capture_output=True, text=True, encoding="utf-8", timeout=600, env=env)
     assert r.returncode == 0, r.stderr
     return r.stdout
 
