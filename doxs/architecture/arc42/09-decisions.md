@@ -1,7 +1,7 @@
 # 9. Architecture Decisions
 
 No repository-specific ADRs. Relevant system ADRs (findethedox, status
-*Proposed*):
+*Accepted* by the developer on 2026-12-19):
 
 * [ADR-002 – sub-task CLI contract](https://github.com/cndrbrbr/findethedox/tree/main/doxs/architecture/adr/ADR-002-subtask-cli-contract.md)
 * [ADR-005 – cache consistency](https://github.com/cndrbrbr/findethedox/tree/main/doxs/architecture/adr/ADR-005-cache-consistency.md) (adds `--prune`, increment I3)

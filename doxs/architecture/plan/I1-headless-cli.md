@@ -2,7 +2,7 @@
 
 **Status:** Proposal – awaiting developer approval. No code changed.
 System plan: findethedox `doxs/architecture/plan/orchestrator-implementation-plan.md`, increment I1.
-ADR: findethedox ADR-002 (CLI contract) – *Proposed*. `--prune` (ADR-005) follows in I3, not here.
+ADR: findethedox ADR-002 (CLI contract) – *Accepted* (2026-12-19). `--prune` (ADR-005) follows in I3, not here.
 Decision: Q5 pytest + GitHub Actions.
 
 ## 1. Changes
