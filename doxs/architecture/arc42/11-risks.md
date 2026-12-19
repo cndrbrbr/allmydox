@@ -8,4 +8,5 @@
 | T-A4 | Deleted files stay in the DB. | I3 (`--prune`) |
 | T-A5 | Re-index gives a new `fileID` → findethedox caches become stale. | I3 (findethedox ADR-005) |
 | T-A6 | Tests are scripts, not run in CI. | T0 (proposal: pytest suite, sample DB, CI – `plan/T0-test-foundation.md`), then I1 |
+| T-A7 | Spreadsheets: a sheet is one paragraph and spaCy decides sentences across rows (cells have no punctuation) → sentence pairs link words of different rows. | F1 / ADR-A002 (proposal) |
 | R-A1 | Moving ~350 lines of pass logic can change GUI behaviour. | Pure move + adapter; regression test Q-A1/Q-A5 |

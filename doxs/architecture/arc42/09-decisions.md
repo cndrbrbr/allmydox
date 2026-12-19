@@ -3,6 +3,7 @@
 Repository-specific ADRs:
 
 * [ADR-A001 – default spaCy model `de_core_news_sm`](../adr/ADR-A001-default-model.md) – *Proposed*
+* [ADR-A002 – spreadsheet rows are sentences](../adr/ADR-A002-spreadsheet-row-sentences.md) – *Proposed*
 
 Relevant system ADRs (findethedox, status
 *Accepted* by the developer on 2026-12-19):
