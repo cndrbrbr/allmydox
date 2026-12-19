@@ -114,8 +114,8 @@ def main():
                            metavar="EXT",
                            help="Extensions to include "
                                 "(default: pdf doc docx xls xlsx txt html htm)")
-    p_process.add_argument("--model", default="en_core_web_sm", metavar="MODEL",
-                           help="spaCy language model (default: en_core_web_sm)")
+    p_process.add_argument("--model", default=processor.DEFAULT_MODEL, metavar="MODEL",
+                           help=f"spaCy language model (default: {processor.DEFAULT_MODEL})")
     p_process.add_argument("--reindex-changed", action="store_true", default=True,
                            help="Re-index files whose modification time changed (default: on)")
     p_process.add_argument("--no-reindex-changed", dest="reindex_changed",
