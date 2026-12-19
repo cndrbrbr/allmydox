@@ -9,3 +9,4 @@
 | Parallel workers, crash isolation | arc42 ch. 6, Q-A2 | `processor._analyze_file`, `gui.py` passes | TC-NLP4 |
 | Skip unchanged, re-index changed files | README, Q-A3 | `main.py`, `db.py` | TC-CLI1, TC-CLI2, TC-DB3 |
 | DB contract with findethedox | ADR-002 (system), arc42 ch. 3 | `db.create_tables` schema | TC-REG1, TC-REG2, findethedox tests |
+| Spreadsheet row = sentence (v1.9.0) | ADR-A002, plan F1 | `extractor.is_spreadsheet`, `processor._row_sentences` | TC-XLS1, TC-XLS2, TC-XLS3, TC-REG1 |

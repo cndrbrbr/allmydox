@@ -1,6 +1,6 @@
 # F1 – Spreadsheet rows as sentences (allmydox)
 
-**Status:** Proposal – awaiting developer approval. No code changed.
+**Status:** Approved by the developer (2026-12-19, project thread) – implemented in v1.9.0.
 ADR: [ADR-A002](../adr/ADR-A002-spreadsheet-row-sentences.md) (*Proposed*).
 Counterpart: findethedox plan `F1-F2-excel-sentences-cache-update.md` (viewer).
 

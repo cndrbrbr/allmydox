@@ -412,8 +412,8 @@ ORDER BY co_occurrences DESC;
 | `.pdf` | pymupdf | one page per PDF page |
 | `.docx` | python-docx | page breaks detected; whole file = page 1 if none found |
 | `.doc` | LibreOffice (subprocess) | whole file = page 1; requires LibreOffice installed |
-| `.xlsx` | openpyxl | one worksheet = one page |
-| `.xls` | xlrd | one worksheet = one page |
+| `.xlsx` | openpyxl | one worksheet = one page; one row = one sentence (ADR-A002) |
+| `.xls` | xlrd | one worksheet = one page; one row = one sentence (ADR-A002) |
 | `.txt` | built-in | whole file = page 1 |
 | `.html` / `.htm` | built-in | visible text only, whole file = page 1 |
 

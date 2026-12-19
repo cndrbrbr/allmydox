@@ -445,7 +445,8 @@ class _IndexWorker(QThread):
                             mtime=doc_path.stat().st_mtime,
                         )
                         for i, analysis in enumerate(processor.analyze_sections(
-                                large.sections, model_to_use, sec_workers, timeout=900), 1):
+                                large.sections, model_to_use, sec_workers, timeout=900,
+                                rows=large.rows), 1):
                             if self._stop_requested:
                                 raise RuntimeError("stopped by user")
                             processor.write_analysis(conn, file_id, analysis)

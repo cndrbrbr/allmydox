@@ -22,6 +22,11 @@ _MAX_CHUNK = 100_000
 # own worker and written to the DB one by one, so memory stays bounded
 _SECTION_CHARS = 1_000_000
 
+# Spreadsheets (ADR-A002): every row is a sentence of its own; within a row a
+# sentence ends only after . ! ? followed by whitespace.  The same rule as the
+# sentence panel of findethedox, so both show the same sentences.
+_ROW_SENT_RE = re.compile(r"\n\s*|(?<=[.!?])\s+")
+
 # (page_number, text, char offset of text within the page)
 Section = list[tuple[int, str, int]]
 
@@ -86,19 +91,23 @@ class LargeDocument:
     sections: list[Section]
     num_pages: int
     num_chars: int
+    rows: bool = False   # spreadsheet: pass on to analyze_sections()
 
 
 # ---------------------------------------------------------------------------
 # Pure NLP — no DB access, safe to run in a subprocess
 # ---------------------------------------------------------------------------
 
-def analyze_document(pages: list[tuple[int, str]], model: str) -> DocumentAnalysis:
-    analysis = analyze_section([(page_num, text, 0) for page_num, text in pages], model)
+def analyze_document(pages: list[tuple[int, str]], model: str,
+                     rows: bool = False) -> DocumentAnalysis:
+    analysis = analyze_section([(page_num, text, 0) for page_num, text in pages],
+                               model, rows)
     analysis.num_pages = len(pages)
     return analysis
 
 
-def analyze_section(section: Section, model: str) -> DocumentAnalysis:
+def analyze_section(section: Section, model: str, rows: bool = False) -> DocumentAnalysis:
+    """rows=True for spreadsheets: each line (row) is one sentence (ADR-A002)."""
     nlp = get_nlp(model)
 
     nouns: list[tuple[str, int, int]] = []
@@ -118,7 +127,7 @@ def analyze_section(section: Section, model: str) -> DocumentAnalysis:
             if not para_text.strip():
                 continue
 
-            doc = nlp(para_text)
+            doc = _row_sentences(nlp, para_text) if rows else nlp(para_text)
             para_entity_refs: list[tuple[int, str]] = []
             para_code_idxs:   list[int] = []
 
@@ -197,6 +206,21 @@ def analyze_section(section: Section, model: str) -> DocumentAnalysis:
         code_para_pairs=code_para_pairs,
         num_pages=len({page_num for page_num, _, _ in section}),
     )
+
+
+def _row_sentences(nlp: spacy.language.Language, text: str):
+    """Run the pipeline with sentence starts fixed by _ROW_SENT_RE.
+
+    Every token gets is_sent_start True or False before the parser runs; the
+    parser keeps preset boundaries, so it neither joins two rows nor splits
+    a row between cells."""
+    doc = nlp.make_doc(text)
+    starts = {m.end() for m in _ROW_SENT_RE.finditer(text)}
+    for token in doc[1:]:
+        token.is_sent_start = token.idx in starts
+    for _, proc in nlp.pipeline:
+        doc = proc(doc)
+    return doc
 
 
 def _is_abbreviation(text: str) -> bool:
@@ -301,24 +325,26 @@ def _analyze_file(path_str: str, model: str) -> "DocumentAnalysis | LargeDocumen
     import extractor
     from pathlib import Path
 
-    pages = extractor.extract(Path(path_str))
+    path = Path(path_str)
+    pages = extractor.extract(path)
+    rows = extractor.is_spreadsheet(path)
     num_chars = sum(len(text) for _, text in pages)
     if num_chars > _SECTION_CHARS:
-        return LargeDocument(split_sections(pages), len(pages), num_chars)
-    return analyze_document(pages, model)
+        return LargeDocument(split_sections(pages), len(pages), num_chars, rows)
+    return analyze_document(pages, model, rows)
 
 
-def _analyze_section(section: Section, model: str) -> DocumentAnalysis:
+def _analyze_section(section: Section, model: str, rows: bool = False) -> DocumentAnalysis:
     """Worker entry point for one section of a LargeDocument."""
     import os, sys
     _dir = os.path.dirname(os.path.abspath(__file__))
     if _dir not in sys.path:
         sys.path.insert(0, _dir)
-    return analyze_section(section, model)
+    return analyze_section(section, model, rows)
 
 
 def analyze_sections(sections: list[Section], model: str, workers: int = 1,
-                     timeout: Optional[float] = None):
+                     timeout: Optional[float] = None, rows: bool = False):
     """Yield the analysis of each section in order.
 
     Up to `workers` sections are analysed in parallel worker processes; at most
@@ -336,7 +362,7 @@ def analyze_sections(sections: list[Section], model: str, workers: int = 1,
                     section = next(todo, None)
                     if section is None:
                         break
-                    pending.append(executor.submit(_analyze_section, section, model))
+                    pending.append(executor.submit(_analyze_section, section, model, rows))
                 if not pending:
                     break
                 yield pending.popleft().result(timeout=timeout)
@@ -375,9 +401,11 @@ def process_document(
     file_id: int,
     pages: list[tuple[int, str]],
     model: str = DEFAULT_MODEL,
+    rows: bool = False,
 ):
+    """rows=True for spreadsheets (extractor.is_spreadsheet())."""
     for section in split_sections(pages):
-        write_analysis(conn, file_id, analyze_section(section, model))
+        write_analysis(conn, file_id, analyze_section(section, model, rows))
 
 
 # ---------------------------------------------------------------------------
