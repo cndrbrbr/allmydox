@@ -1,7 +1,8 @@
 # Test concept – default model (ADR-A001)
 
-Proposal; implemented only after approval of allmydox PR #3. Uses the pytest
-layout from the I1 plan / pytest foundation (`tests/unit/`).
+Implemented in `tests/unit/test_default_model.py` (allmydox PR #3, approved
+2026-12-19). Uses the pytest layout from the I1 plan / pytest foundation
+(`tests/unit/`).
 
 | # | Type | Check | Traces to |
 |---|---|---|---|
@@ -11,5 +12,7 @@ layout from the I1 plan / pytest foundation (`tests/unit/`).
 | T4 | Consistency | README option table states the same default | T-A3 |
 | T5 | Installation (CI, model installed) | `python3 main.py --db <tmp> process <fixture dir>` without `--model` exits without `E050` | T-A3 |
 
-T1–T4 need no spaCy model. For T1 the parser is reached via the parser
-builder that I1 introduces (or `main.build_parser()` if I1 is not yet merged).
+T1–T4 need the spacy package but no model. Deviation from the proposal: T1
+does not extract a `build_parser()`; it runs `main.main()` with a patched
+`sys.argv` and a stubbed `cmd_process`, so `main.py` changes by one line and
+does not collide with the I1 rework. T5 was run manually (see PR #3), not in CI.

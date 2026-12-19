@@ -1,8 +1,9 @@
 # ADR-A001 – Default spaCy model `de_core_news_sm` for the CLI
 
 **Status:** Proposed (2026-12-19). Direction chosen by the developer on
-2026-12-19 (project thread); acceptance pending `APPROVED FOR IMPLEMENTATION`
-on allmydox PR #3.
+2026-12-19 (project thread); implementation approved on allmydox PR #3
+(`APPROVED FOR IMPLEMENTATION`, 2026-12-19) and implemented there in v1.8.2.
+Set to *Accepted* by the developer at merge.
 **Supersedes:** the "default unchanged (compatibility)" handling of risk T-A3
 in the I1 plan.
 
@@ -20,7 +21,8 @@ explicitly and is not affected either way.
 ## Decision
 
 The default of `--model` and of `process_document(model=…)` becomes
-`de_core_news_sm`, the same as the setup default.
+`de_core_news_sm`, the same as the setup default. It is defined once as
+`processor.DEFAULT_MODEL`; `main.py` uses that constant.
 
 ## Alternatives
 
