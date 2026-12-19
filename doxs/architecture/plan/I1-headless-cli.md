@@ -16,10 +16,10 @@ Decision: Q5 pytest + GitHub Actions.
 | 5 | `--version` prints tool version and contract number | `main.py` |
 | 6 | `process` accepts several directories (`process DIR [DIR …]`) so documents and export folders go into one run | `main.py`, `indexer.py` |
 | 7 | Existing `_test_real.py` / `_test_parallel.py` wrapped as pytest tests (content unchanged); new tests below | `tests/` |
-| 8 | README (CLI options), `requirements-dev.txt`, GitHub Actions (Linux + Windows, model `en_core_web_sm` installed in CI) | docs, `.github/workflows/tests.yml` |
+| 8 | README (CLI options), `requirements-dev.txt`, GitHub Actions (Linux + Windows, model `de_core_news_sm` installed in CI, see ADR-A001) | docs, `.github/workflows/tests.yml` |
 
-Default model and default output (human-readable) stay unchanged for
-compatibility. JSON-lines events (`tool: "allmydox"`):
+Default output (human-readable) stays unchanged for compatibility. The
+default model changes to `de_core_news_sm` separately (ADR-A001, allmydox PR #3). JSON-lines events (`tool: "allmydox"`):
 
 ```text
 {"event":"start","tool":"allmydox","version":"1.9.0","contract":1,"total":N}

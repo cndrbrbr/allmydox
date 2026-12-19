@@ -1,6 +1,10 @@
 # 9. Architecture Decisions
 
-No repository-specific ADRs. Relevant system ADRs (findethedox, status
+Repository-specific ADRs:
+
+* [ADR-A001 – default spaCy model `de_core_news_sm`](../adr/ADR-A001-default-model.md) – *Proposed*
+
+Relevant system ADRs (findethedox, status
 *Accepted* by the developer on 2026-12-19):
 
 * [ADR-002 – sub-task CLI contract](https://github.com/cndrbrbr/findethedox/tree/main/doxs/architecture/adr/ADR-002-subtask-cli-contract.md)
