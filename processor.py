@@ -33,6 +33,10 @@ _verb_ids: dict[str, int] = {}
 _code_ids: dict[str, int] = {}
 
 
+# Same default as setup.sh / setup.bat install (ADR-A001).
+DEFAULT_MODEL = "de_core_news_sm"
+
+
 def get_nlp(model: str) -> spacy.language.Language:
     if model not in _nlp_cache:
         _nlp_cache[model] = spacy.load(model)
@@ -370,7 +374,7 @@ def process_document(
     conn: sqlite3.Connection,
     file_id: int,
     pages: list[tuple[int, str]],
-    model: str = "en_core_web_sm",
+    model: str = DEFAULT_MODEL,
 ):
     for section in split_sections(pages):
         write_analysis(conn, file_id, analyze_section(section, model))

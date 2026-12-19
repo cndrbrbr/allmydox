@@ -302,8 +302,8 @@ python3 main.py --db /path/to/allmydox.db process /path/to/documents
 # Show row counts
 python3 main.py --db /path/to/allmydox.db stats
 
-# Use a specific language model
-python3 main.py --db allmydox.db process /docs --model de_core_news_sm
+# Use a specific language model (default: de_core_news_sm, as installed by setup)
+python3 main.py --db allmydox.db process /docs --model en_core_web_sm
 ```
 
 ---

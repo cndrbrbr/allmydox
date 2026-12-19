@@ -1,5 +1,18 @@
 # Changelog
 
+## v1.8.2 — 2026-12-19  CLI default model matches setup
+
+`setup.sh` / `setup.bat` install `de_core_news_sm`, but `main.py process`
+defaulted to `en_core_web_sm`, so after a standard setup every file failed
+with `[E050] Can't find model 'en_core_web_sm'`. The default of `--model` and
+of `processor.process_document()` is now `de_core_news_sm`
+(`processor.DEFAULT_MODEL`, ADR-A001). The GUI is unchanged.
+
+**Note:** to index English documents from the command line, pass
+`--model en_core_web_sm` explicitly.
+
+Tests: `tests/unit/test_default_model.py` (run with `python3 -m pytest tests`).
+
 ## v1.8.1 — 2026-10-25  Very long texts
 
 Spreadsheets without blank lines became one paragraph of several million

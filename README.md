@@ -50,7 +50,7 @@ Recursively scans `<directory>` for PDF, DOC, DOCX, XLS, XLSX, TXT, HTML, and HT
 |--------|---------|-------------|
 | `--db PATH` | `allmydox.db` | Path to the SQLite database file |
 | `--ext EXT …` | `pdf doc docx xls xlsx txt html htm` | File extensions to include |
-| `--model MODEL` | `en_core_web_sm` | spaCy language model to use |
+| `--model MODEL` | `de_core_news_sm` | spaCy language model to use (same as the setup default) |
 | `--reindex-changed` | on | Re-index files whose modification time changed |
 | `--no-reindex-changed` | — | Skip already-indexed files regardless of changes |
 
@@ -66,8 +66,8 @@ python3 main.py --db ~/myindex.db process ~/Documents
 # Index only PDFs
 python3 main.py process ~/Documents --ext pdf
 
-# Index with a German language model
-python3 main.py process ~/Dokumente --model de_core_news_sm
+# Index English documents (install the model first: bash setup.sh en_core_web_sm)
+python3 main.py process ~/Documents --model en_core_web_sm
 ```
 
 ### Show row counts
