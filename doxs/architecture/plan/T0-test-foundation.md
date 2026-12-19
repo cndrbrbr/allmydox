@@ -1,6 +1,6 @@
 # T0 – Test foundation: pytest, sample database, CI (allmydox)
 
-**Status:** Proposal – awaiting developer approval. No code or test changed.
+**Status:** Approved for implementation by the developer on 2026-12-19 (PR #4, comment on a8387ce); implemented on the same branch.
 Belongs to: I1 change 7 + 8 ([I1-headless-cli.md](I1-headless-cli.md)), done first as its own step
 so that I1 and later increments start from a green test suite.
 Companion proposal in findethedox (same sample database): `doxs/architecture/plan/T0-test-foundation.md` there.
@@ -91,11 +91,11 @@ Prototype run in a Linux container (Python 3.13, spaCy 3.8, de_core_news_sm 3.8.
 ## H. Approval status
 
 ```text
-STATUS: AWAITING DEVELOPER APPROVAL
+STATUS: IMPLEMENTED – AWAITING FINAL REVIEW
 Architecture analysis: Completed
 arc42 documentation: Prepared (chapter 11 T-A6, doxs/testing/)
 ADR compliance: Checked (no new ADR; deviation from I1 change 7/8 named in D)
 Implementation proposal: Completed
 Test concept: Prepared
-Implementation authorized: NO
+Implementation authorized: YES (PR #4, 2026-12-19)
 ```
