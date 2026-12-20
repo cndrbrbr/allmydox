@@ -5,6 +5,14 @@ import tempfile
 from pathlib import Path
 
 
+SPREADSHEET_EXTENSIONS = (".xlsx", ".xls")
+
+
+def is_spreadsheet(filepath: Path) -> bool:
+    """True for formats whose lines are table rows (one sentence per row)."""
+    return Path(filepath).suffix.lower() in SPREADSHEET_EXTENSIONS
+
+
 def extract(filepath: Path) -> list[tuple[int, str]]:
     """Return list of (page_number, text) tuples. Pages are 1-indexed."""
     ext = filepath.suffix.lower()

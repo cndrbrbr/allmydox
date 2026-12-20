@@ -245,6 +245,16 @@ database file**.
 
 ---
 
+## Spreadsheets (XLSX, XLS)
+
+Each worksheet is read row by row. Every **row counts as one sentence**
+(a long cell text is split further after `.` `!` `?`), and the whole
+worksheet counts as one paragraph. Words in the same row are therefore
+"in one sentence"; words in different rows of a sheet are "in one
+paragraph". Spreadsheets indexed with a version before 1.9 keep the old
+sentences until they are indexed again: remove them from the database (or
+use a new database) and index the folder again.
+
 ## How indexing works
 
 When you click **Start indexing**, allmydox runs up to five passes:

@@ -18,3 +18,6 @@
 | TC-CLI2 | `test_no_reindex_changed`, `test_stats`, `test_missing_directory` | e2e/test_cli.py | options, stats output, exit code 1 |
 | TC-REG1 | `test_matches_committed_sample_db` | e2e/test_sample_db.py | fresh run = committed sample DB (words, positions, pair counts) |
 | TC-REG2 | `test_sample_db_has_expected_content` | e2e/test_sample_db.py | facts the findethedox tests rely on |
+| TC-XLS1 | `test_is_spreadsheet`, `test_row_sentence_starts` | unit/test_spreadsheet_rows.py | ADR-A002: extensions, boundary rule |
+| TC-XLS2 | `test_each_row_is_one_sentence`, `test_cell_text_with_full_stop_is_split`, `test_sentence_pairs_stay_within_a_row`, `test_text_documents_are_unchanged` | integration/test_spreadsheet_sentences.py | ADR-A002: row = sentence, pairs stay in the row, paragraph pairs and other formats unchanged |
+| TC-XLS3 | `test_xlsx_file_end_to_end`, `test_large_spreadsheet_keeps_row_flag` | integration/test_spreadsheet_sentences.py | XLSX via `_analyze_file` / `process_document`; sections keep the rule |

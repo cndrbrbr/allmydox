@@ -63,7 +63,8 @@ def cmd_process(args):
                 mtime=file_mtime,
             )
             pages = extractor.extract(doc_path)
-            processor.process_document(conn, file_id, pages, model=args.model)
+            processor.process_document(conn, file_id, pages, model=args.model,
+                                       rows=extractor.is_spreadsheet(doc_path))
             conn.commit()
             if is_update:
                 upd_count += 1

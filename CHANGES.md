@@ -1,5 +1,26 @@
 # Changelog
 
+## v1.9.0 — 2026-12-19  Spreadsheet rows are sentences (ADR-A002)
+
+In XLSX/XLS files spaCy decided the sentence boundaries of a whole sheet;
+cells have no punctuation, so rows were joined into one "sentence" and some
+rows were cut between cells. Sentence pairs (`noun_sentence`,
+`noun_verb_sentence`, `code_sentence`) therefore linked words of different
+rows. Now every row is a sentence of its own; within a row a sentence ends
+only after `.` `!` `?` followed by whitespace. The sheet stays the paragraph.
+Other formats are unchanged; the DB schema is unchanged.
+
+- `extractor.is_spreadsheet()`; `processor._row_sentences()` sets the
+  boundaries before the parser runs.
+- Optional `rows=False` parameter on `analyze_document()`, `analyze_section()`,
+  `analyze_sections()`, `process_document()`; `LargeDocument.rows`.
+
+**Note:** spreadsheets indexed before v1.9 keep their old sentence pairs until
+they are indexed again (remove them from the database or create a new one).
+
+Tests: `tests/unit/test_spreadsheet_rows.py`,
+`tests/integration/test_spreadsheet_sentences.py`.
+
 ## v1.8.2 — 2026-12-19  CLI default model matches setup
 
 `setup.sh` / `setup.bat` install `de_core_news_sm`, but `main.py process`

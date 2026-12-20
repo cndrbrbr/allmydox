@@ -1,7 +1,8 @@
 # ADR-A002 – Spreadsheet rows are sentences
 
-**Status:** Proposed (2026-12-19). Awaiting `APPROVED FOR IMPLEMENTATION`
-on the allmydox pull request that adds this ADR.
+**Status:** Proposed (2026-12-19). Implementation approved by the developer
+on 2026-12-19 (project thread); implemented in v1.9.0. Set to *Accepted* by
+the developer at merge.
 **Related:** findethedox plan F1 (sentence panel), same rule on both sides.
 
 ## Context
